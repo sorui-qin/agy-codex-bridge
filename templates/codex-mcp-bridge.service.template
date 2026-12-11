@@ -1,0 +1,21 @@
+[Unit]
+Description=Codex CLI Streamable HTTP MCP Bridge
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=__INSTALL_DIR__
+ExecStart=__PYTHON_BIN__ __INSTALL_DIR__/server.py --transport streamable-http --host __HOST__ --port __PORT__
+Restart=on-failure
+RestartSec=3
+KillMode=process
+Environment=PATH=__DEFAULT_PATH__
+Environment=NO_PROXY=localhost,127.0.0.1,::1
+Environment=no_proxy=localhost,127.0.0.1,::1
+Environment=PYTHONUNBUFFERED=1
+Environment=CODEX_BRIDGE_HOST=__HOST__
+Environment=CODEX_BRIDGE_PORT=__PORT__
+EnvironmentFile=-__ENV_FILE__
+
+[Install]
+WantedBy=default.target
